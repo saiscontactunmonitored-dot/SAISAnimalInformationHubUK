@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sais-animal-hub-v61';
+const CACHE_NAME = 'sais-animal-hub-v62';
 const BASE = '/';
 const APP_SHELL = [
   BASE + 'accessibility/',
