@@ -713,3 +713,29 @@ body.sais-a11y-contrast .sais-shell,body.sais-a11y-contrast .sais-footer{backgro
  .sais-offline-banner{gap:8px!important;min-height:44px!important;padding-right:10px!important;padding-left:10px!important;font-size:12px!important}
  .sais-offline-paws{font-size:17px}.sais-offline-copy{gap:2px 5px}.sais-offline-copy>span{font-size:11px}
 }
+
+
+/* Christmas and New Year greeting — seasonal, accessible and responsive */
+.sais-seasonal-overlay{position:fixed;inset:0;z-index:32000;display:grid;place-items:center;padding:20px;background:rgba(5,18,30,.76);backdrop-filter:blur(5px);opacity:1;transition:opacity .16s ease}
+.sais-seasonal-overlay.is-closing{opacity:0}
+.sais-seasonal-dialog{position:relative;isolation:isolate;overflow:hidden;width:min(510px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;box-sizing:border-box;padding:37px clamp(23px,6vw,48px) 32px;border:1px solid #d8e3ef;border-radius:18px;background:linear-gradient(155deg,#fff 0%,#f5f8fc 100%);color:#172b43;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.34)}
+.sais-seasonal-dialog:before,.sais-seasonal-dialog:after{position:absolute;z-index:-1;content:"";pointer-events:none;border:1px solid rgba(164,190,218,.32);border-radius:50%}
+.sais-seasonal-dialog:before{width:260px;height:260px;top:-170px;left:-110px}
+.sais-seasonal-dialog:after{width:300px;height:300px;right:-190px;bottom:-205px}
+.sais-seasonal-close{position:absolute;top:13px;right:13px;z-index:2;display:grid;place-items:center;width:39px;height:39px;border:1px solid #d9e2ec;border-radius:50%;background:#fff;color:#243b55;font:400 26px/1 system-ui,sans-serif;cursor:pointer}
+.sais-seasonal-close:hover,.sais-seasonal-close:focus-visible{background:#eaf1f8;outline:3px solid #7797ba;outline-offset:2px}
+.sais-seasonal-art{position:relative;display:grid;place-items:center;width:104px;height:104px;margin:0 auto 18px;border:1px solid #dce6f0;border-radius:50%;background:radial-gradient(circle,#fff 0 42%,#edf3f9 43% 100%);color:#54799f}
+.sais-seasonal-tree{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#173b55;color:#fff;font-size:37px;box-shadow:0 8px 20px #173b5526}
+.sais-seasonal-snow{position:absolute;color:#829dbb;font-size:19px}
+.sais-seasonal-snow-one{top:5px;right:5px}.sais-seasonal-snow-two{left:3px;top:34px;font-size:23px}.sais-seasonal-snow-three{right:15px;bottom:1px;font-size:15px}
+.sais-seasonal-eyebrow{display:block;margin-bottom:12px;color:#59748f;font-size:10px;font-weight:850;letter-spacing:1.8px}
+.sais-seasonal-dialog h2{margin:0;color:#173b55;font:700 clamp(31px,7vw,43px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.8px}
+.sais-seasonal-newyear{margin:8px 0 17px;color:#7188a1;font:italic 20px/1.35 Georgia,"Times New Roman",serif}
+.sais-seasonal-message{max-width:390px;margin:0 auto;color:#485b6c;font-size:14px;line-height:1.75}
+.sais-seasonal-signature{display:grid;gap:4px;margin:23px 0 21px;padding-top:17px;border-top:1px solid #dce5ee}
+.sais-seasonal-signature span{color:#173b55;font-size:13px;font-weight:850;letter-spacing:.2px}
+.sais-seasonal-signature small{color:#718091;font-size:10px;letter-spacing:.35px}
+.sais-seasonal-dismiss{min-height:45px;padding:11px 23px;border:1px solid #173b55;border-radius:7px;background:#173b55;color:#fff;font:750 13px/1.2 system-ui,sans-serif;cursor:pointer}
+.sais-seasonal-dismiss:hover,.sais-seasonal-dismiss:focus-visible{background:#285574;outline:3px solid #9db5cc;outline-offset:3px}
+@media(max-width:480px){.sais-seasonal-overlay{padding:13px}.sais-seasonal-dialog{max-height:calc(100dvh - 26px);padding:32px 21px 25px;border-radius:15px}.sais-seasonal-art{width:86px;height:86px;margin-bottom:15px}.sais-seasonal-tree{width:51px;height:51px;font-size:31px}.sais-seasonal-message{font-size:13px}.sais-seasonal-signature{margin:18px 0}.sais-seasonal-newyear{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.sais-seasonal-overlay{transition:none}}
