@@ -482,6 +482,39 @@ function setupInstallExperience(){
  window.addEventListener("appinstalled",function(){deferredPrompt=null;closeDialog(true);});
  window.setTimeout(function(){if(!shown&&!dismissed()&&!seenThisSession()&&(isIOS||isDesktop||deferredPrompt))show(false);},7000);
 }
-function init(){loadStyles();registerOfflineSupport();setupConnectivityBanner();setupInstallExperience();buildDonationModal();var skip=document.querySelector(".skip-link,.sais-skip-link");if(skip)skip.href="#main-content";else{skip=make("a","sais-skip-link","Skip to main content");skip.href="#main-content";document.body.insertBefore(skip,document.body.firstChild);}var main=document.querySelector("main");if(main&&!main.id)main.id="main-content";buildShell();buildFooter();syncClockVisibility();var clockMedia=window.matchMedia("(max-width: 1199px)");if(clockMedia.addEventListener)clockMedia.addEventListener("change",syncClockVisibility);else if(clockMedia.addListener)clockMedia.addListener(syncClockVisibility);improveReadabilityAndTopButton();bindSearch();bindMenus();updateClock();setInterval(updateClock,30000);}
+
+function buildSeasonalGreeting(){
+ var now=new Date(),seasonEnd=new Date("2027-01-04T00:00:00");
+ if(now>=seasonEnd||document.getElementById("sais-seasonal-overlay"))return;
+ var key="sais-hub-christmas-greeting-dismissed-2026";
+ try{if(localStorage.getItem(key)==="1")return;}catch(e){}
+ function show(){
+  if(document.getElementById("sais-seasonal-overlay"))return;
+  var overlay=make("div","sais-seasonal-overlay");overlay.id="sais-seasonal-overlay";
+  var dialog=make("section","sais-seasonal-dialog");
+  dialog.setAttribute("role","dialog");dialog.setAttribute("aria-modal","true");
+  dialog.setAttribute("aria-labelledby","sais-seasonal-title");dialog.setAttribute("aria-describedby","sais-seasonal-message");
+  var close=make("button","sais-seasonal-close","×");close.type="button";close.setAttribute("aria-label","Close Christmas and New Year greeting");
+  var art=make("div","sais-seasonal-art");art.setAttribute("aria-hidden","true");
+  art.innerHTML='<span class="sais-seasonal-snow sais-seasonal-snow-one">❄</span><span class="sais-seasonal-snow sais-seasonal-snow-two">✧</span><span class="sais-seasonal-snow sais-seasonal-snow-three">❄</span><span class="sais-seasonal-tree">✦</span>';
+  var eyebrow=make("span","sais-seasonal-eyebrow","SEASON’S GREETINGS FROM SAIS");
+  var title=make("h2","","Merry Christmas");title.id="sais-seasonal-title";
+  var newYear=make("p","sais-seasonal-newyear","and a Happy New Year");
+  var message=make("p","sais-seasonal-message","Wishing all animal owners, carers, businesses and our community a peaceful Christmas and a happy, healthy New Year.");message.id="sais-seasonal-message";
+  var signature=make("div","sais-seasonal-signature");
+  signature.appendChild(make("span","","Animal Information Hub UK"));
+  signature.appendChild(make("small","","Powered by Somerset Animal Information Services"));
+  var dismiss=make("button","sais-seasonal-dismiss","Continue to the Hub");dismiss.type="button";
+  dialog.appendChild(close);dialog.appendChild(art);dialog.appendChild(eyebrow);dialog.appendChild(title);dialog.appendChild(newYear);dialog.appendChild(message);dialog.appendChild(signature);dialog.appendChild(dismiss);overlay.appendChild(dialog);document.body.appendChild(overlay);
+  var previousFocus=document.activeElement;
+  function closeGreeting(){try{localStorage.setItem(key,"1");}catch(e){}overlay.classList.add("is-closing");window.setTimeout(function(){if(overlay.isConnected)overlay.remove();if(previousFocus&&previousFocus.focus)previousFocus.focus();},160);document.removeEventListener("keydown",onKey);}
+  function onKey(e){if(e.key==="Escape"){e.preventDefault();closeGreeting();}}
+  close.addEventListener("click",closeGreeting);dismiss.addEventListener("click",closeGreeting);
+  overlay.addEventListener("click",function(e){if(e.target===overlay)closeGreeting();});
+  document.addEventListener("keydown",onKey);close.focus();
+ }
+ window.setTimeout(show,1100);
+}
+function init(){loadStyles();registerOfflineSupport();setupConnectivityBanner();setupInstallExperience();buildSeasonalGreeting();buildDonationModal();var skip=document.querySelector(".skip-link,.sais-skip-link");if(skip)skip.href="#main-content";else{skip=make("a","sais-skip-link","Skip to main content");skip.href="#main-content";document.body.insertBefore(skip,document.body.firstChild);}var main=document.querySelector("main");if(main&&!main.id)main.id="main-content";buildShell();buildFooter();syncClockVisibility();var clockMedia=window.matchMedia("(max-width: 1199px)");if(clockMedia.addEventListener)clockMedia.addEventListener("change",syncClockVisibility);else if(clockMedia.addListener)clockMedia.addListener(syncClockVisibility);improveReadabilityAndTopButton();bindSearch();bindMenus();updateClock();setInterval(updateClock,30000);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
