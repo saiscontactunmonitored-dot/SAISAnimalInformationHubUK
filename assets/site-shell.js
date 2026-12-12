@@ -433,7 +433,7 @@ function setupCookieConsent(){
   window.dataLayer=window.dataLayer||[];
   window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
   window.gtag("js",new Date());
-  window.gtag("config",measurementId);
+  window.gtag("config",measurementId,{allow_google_signals:false,allow_ad_personalization_signals:false});
   var script=document.createElement("script");
   script.async=true;
   script.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(measurementId);
@@ -451,6 +451,9 @@ function setupCookieConsent(){
  var copy=make("div","sais-cookie-copy");
  copy.appendChild(make("strong","","Your privacy matters"));
  copy.appendChild(make("p","","This Hub uses essential browser storage for its offline features. With your permission, Google Analytics helps us understand how the Hub is used so we can improve its information and services. Analytics is optional."));
+ var policyLink=make("a","sais-cookie-policy-link","Read our privacy notice");
+ policyLink.href=route("privacy/");
+ copy.appendChild(policyLink);
  var actions=make("div","sais-cookie-actions");
  var accept=make("button","sais-cookie-accept","Accept analytics");
  accept.type="button";
