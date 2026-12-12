@@ -1,0 +1,83 @@
+name: SAIS Information Hub Hourly Monitoring
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/monitor_hub.py'
+      - '.github/workflows/monitor-hub.yml'
+  schedule:
+    - cron: '13 * * * *'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: sais-information-hub-live-monitor
+  cancel-in-progress: true
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.x'
+
+      - name: Check live Hub, sitemap, content pages and PWA resources
+        run: python scripts/monitor_hub.py
+
+      - name: Create or update a GitHub alert issue on failure
+        if: failure()
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const title = "SAIS Information Hub monitoring failed";
+            const marker = "<!-- sais-information-hub-monitor-alert -->";
+            const body = marker + "\\nThe hourly SAIS Information Hub health check has failed.\\n\\nRun: " + context.serverUrl + "/" + context.repo.owner + "/" + context.repo.repo + "/actions/runs/" + context.runId + "\\n\\nPlease inspect the failed step and logs. This issue is updated rather than creating repeated alerts.";
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 100
+            });
+            const existing = issues.find(issue => !issue.pull_request && issue.body && issue.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, body, title });
+            } else {
+              await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, body });
+            }
+
+      - name: Close the monitoring alert after recovery
+        if: success()
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const marker = "<!-- sais-information-hub-monitor-alert -->";
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 100
+            });
+            const existing = issues.find(issue => !issue.pull_request && issue.body && issue.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body: "The hourly SAIS Information Hub check has passed again. The website appears to have recovered."
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                state: "closed"
+              });
+            }
