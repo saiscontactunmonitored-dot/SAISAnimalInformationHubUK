@@ -739,3 +739,16 @@ body.sais-a11y-contrast .sais-shell,body.sais-a11y-contrast .sais-footer{backgro
 .sais-seasonal-dismiss:hover,.sais-seasonal-dismiss:focus-visible{background:#285574;outline:3px solid #9db5cc;outline-offset:3px}
 @media(max-width:480px){.sais-seasonal-overlay{padding:13px}.sais-seasonal-dialog{max-height:calc(100dvh - 26px);padding:32px 21px 25px;border-radius:15px}.sais-seasonal-art{width:86px;height:86px;margin-bottom:15px}.sais-seasonal-tree{width:51px;height:51px;font-size:31px}.sais-seasonal-message{font-size:13px}.sais-seasonal-signature{margin:18px 0}.sais-seasonal-newyear{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.sais-seasonal-overlay{transition:none}}
+
+/* Optional Google Analytics consent notice */
+.sais-cookie-banner{position:fixed;left:20px;right:20px;bottom:18px;z-index:10050;display:flex;align-items:center;justify-content:space-between;gap:22px;max-width:1080px;margin:0 auto;padding:18px 20px;background:#172c3b;color:#fff;border:1px solid #40586a;border-left:5px solid #f2a45a;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.28)}
+.sais-cookie-banner[hidden]{display:none}
+.sais-cookie-copy{min-width:0;max-width:650px}
+.sais-cookie-copy strong{display:block;margin-bottom:4px;font-size:15px;color:#fff}
+.sais-cookie-copy p{margin:0;color:#e4eaf0;font-size:12px;line-height:1.55}
+.sais-cookie-actions{display:flex;flex:none;gap:9px;align-items:center}
+.sais-cookie-actions button{min-height:42px;padding:9px 14px;border:1px solid #dce5eb;border-radius:7px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.sais-cookie-accept{background:#f2a45a;color:#172c3b;border-color:#f2a45a!important}
+.sais-cookie-reject{background:transparent;color:#fff}
+.sais-cookie-actions button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:700px){.sais-cookie-banner{left:10px;right:10px;bottom:10px;display:block;padding:15px;border-radius:10px}.sais-cookie-actions{display:grid;grid-template-columns:1fr 1fr;margin-top:12px}.sais-cookie-actions button{width:100%;padding:9px 7px;font-size:11px}}
